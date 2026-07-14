@@ -26,12 +26,17 @@ jobs:
         working-directory: fabric
         run: |
           chmod +x ./gradlew
-          ./gradlew build
+          ./gradlew exportProperties build
 
       - name: Upload Fabric Mod
         uses: actions/upload-artifact@v4
         with:
           name: fabric-build
-          path: fabric/build/libs/!(*-@(dev|sources|javadoc)).jar
+          path: |
+            fabric/build/libs/*.jar
+            !fabric/build/libs/*-dev.jar
+            !fabric/build/libs/*-sources.jar
+            !fabric/build/libs/*-javadoc.jar
+            !fabric/build/libs/*-slim.jar
           if-no-files-found: error
           retention-days: 30
